@@ -1,0 +1,51 @@
+# The pull request limits add up to 5; security updates are not counted in them.
+# Each limit equals its number of groups, so updates waiting for review never block patches.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    open-pull-requests-limit: 3
+    groups:
+      patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [patch]
+      minor:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [minor]
+      major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [major]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    open-pull-requests-limit: 1
+    groups:
+      docker:
+        applies-to: version-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Paris
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]

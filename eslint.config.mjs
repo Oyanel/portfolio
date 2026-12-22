@@ -62,4 +62,10 @@ export default tseslint.config(
     reactPlugin.configs.flat["jsx-runtime"],
     reactHooks.configs["recommended-latest"],
     eslint.configs.recommended,
+    {
+        files: ["**/*.ts", "**/*.tsx"],
+        rules: {
+            "no-undef": "off",
+        },
+    },
 );
